@@ -39,6 +39,8 @@ tv
 * pin-version new implementation
   * build wrapper "go" and "gofmt" commands, which will call the real commands.
     The pinned version info is recorded in config file.
+      * not a good idea for the current implementation. Now build toolchain needs
+        the `go` command, which replies that the existing of the pinned version.
 
 * now, "set CGO_ENABLED=0" on windows.
   ToDo: download zig and "set CC=zig cc", ...

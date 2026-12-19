@@ -47,6 +47,7 @@ func main() {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	case unknownCommand{}:
+		fmt.Printf("[%s] does not look like a toolchain version, try to use the default version.\n\n", args[0])
 		break
 	}
 
@@ -141,7 +142,7 @@ GoTV specific commands:
 	)
 }
 
-const Version = "v0.3.0"
+const Version = "v0.3.1"
 
 func releaseGoTV() {
 	if _, err := util.RunShell(time.Minute*3, "", nil, nil, nil, nil, "go", "test", "./..."); err != nil {
